@@ -1,0 +1,125 @@
+/* ========== Theme Toggle Button ========== */
+.theme-toggle {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-track {
+  position: relative;
+  width: 56px;
+  height: 28px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+}
+
+.toggle-track.dark {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 1px solid #2a2a4a;
+}
+
+.toggle-track.light {
+  background: linear-gradient(135deg, #87ceeb 0%, #ffd700 100%);
+  border: 1px solid #f0e68c;
+}
+
+.toggle-icons {
+  position: absolute;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+  z-index: 1;
+}
+
+.sun-icon {
+  color: #ffd700;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.moon-icon {
+  color: #e8e8e8;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.toggle-track.dark .sun-icon {
+  opacity: 0.4;
+}
+
+.toggle-track.dark .moon-icon {
+  opacity: 1;
+  color: #f5f5f5;
+}
+
+.toggle-track.light .sun-icon {
+  opacity: 1;
+  color: #ff8c00;
+}
+
+.toggle-track.light .moon-icon {
+  opacity: 0.4;
+}
+
+.toggle-thumb {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-track.dark .toggle-thumb {
+  left: calc(100% - 25px);
+  background: linear-gradient(135deg, #c9d1d9 0%, #8b949e 100%);
+}
+
+.toggle-track.light .toggle-thumb {
+  left: 3px;
+  background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+}
+
+/* Hover Effects */
+.theme-toggle:hover .toggle-track {
+  transform: scale(1.05);
+}
+
+.theme-toggle:hover .toggle-track.dark {
+  box-shadow: 0 0 15px rgba(100, 100, 255, 0.3);
+}
+
+.theme-toggle:hover .toggle-track.light {
+  box-shadow: 0 0 15px rgba(255, 200, 50, 0.4);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .toggle-track {
+    width: 48px;
+    height: 24px;
+  }
+  
+  .toggle-thumb {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .toggle-track.dark .toggle-thumb {
+    left: calc(100% - 21px);
+  }
+  
+  .sun-icon,
+  .moon-icon {
+    width: 12px;
+    height: 12px;
+  }
+}

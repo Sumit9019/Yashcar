@@ -1,0 +1,233 @@
+/* ========== Video Section ========== */
+.video-section {
+  background: linear-gradient(180deg, #fdf2f2 0%, #fff5f5 50%, #ffffff 100%);
+  padding: 80px 0;
+}
+
+.video-section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.video-section .section-title {
+  color: #1a1a1a;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.text-red {
+  color: #dc2626;
+}
+
+.video-section .section-subtitle {
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+/* Video Cards Container */
+.video-cards {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+/* Individual Video Card */
+.video-card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  max-width: 280px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Video Container - Phone Style */
+.video-container {
+  position: relative;
+  width: 280px;
+  height: 480px;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  object-fit: cover;
+}
+
+/* Mute Button */
+.mute-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: background 0.3s ease;
+  z-index: 2;
+}
+
+.mute-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Video Overlay Info */
+.video-overlay-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 60px 16px 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+  color: #ffffff;
+}
+
+.video-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-family: monospace;
+}
+
+.video-views {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: monospace;
+}
+
+/* Video Card Footer */
+.video-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #ffffff;
+}
+
+.video-status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.status-label {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #22c55e;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+}
+
+/* Inquire Button */
+.inquire-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.inquire-btn:hover {
+  background: #b91c1c;
+  transform: scale(1.02);
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .video-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .video-card {
+    max-width: 260px;
+  }
+  
+  .video-container {
+    width: 260px;
+    height: 440px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-section {
+    padding: 60px 0;
+  }
+  
+  .video-card {
+    max-width: 240px;
+  }
+  
+  .video-container {
+    width: 240px;
+    height: 400px;
+  }
+  
+  .video-card-footer {
+    padding: 12px 16px;
+  }
+  
+  .inquire-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}

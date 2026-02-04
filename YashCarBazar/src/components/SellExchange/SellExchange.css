@@ -1,0 +1,288 @@
+/* ========== Sell/Exchange Section ========== */
+.sell-exchange {
+  background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--primary-bg) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.sell-exchange::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+}
+
+/* Background Glow */
+.sell-exchange::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -100px;
+  transform: translateY(-50%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ========== Wrapper ========== */
+.sell-exchange-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== Content ========== */
+.sell-exchange-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sell-exchange-content .section-title {
+  text-align: left;
+  margin-bottom: 0;
+}
+
+.sell-exchange-content .section-description {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Buttons */
+.sell-exchange-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Stats */
+.sell-exchange-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-color);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  transition: all var(--transition-normal);
+}
+
+.stat-item:hover {
+  border-color: var(--accent-red);
+  transform: translateY(-4px);
+}
+
+.stat-icon {
+  font-size: 1.5rem;
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ========== Visual ========== */
+.sell-exchange-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+}
+
+.visual-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 48px;
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.visual-icon {
+  color: var(--accent-red);
+}
+
+.visual-arrows {
+  display: flex;
+  gap: 32px;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--accent-red);
+  animation: bounce-arrow 1.5s ease-in-out infinite;
+}
+
+.arrow-up {
+  animation-delay: 0s;
+}
+
+.arrow-down {
+  animation-delay: 0.75s;
+}
+
+@keyframes bounce-arrow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.visual-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Decorations */
+.exchange-decoration {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dec-1 {
+  width: 200px;
+  height: 200px;
+  top: -40px;
+  right: -40px;
+  border: 2px dashed var(--border-color);
+  opacity: 0.5;
+}
+
+.dec-2 {
+  width: 120px;
+  height: 120px;
+  bottom: -20px;
+  left: 20px;
+  background: rgba(220, 38, 38, 0.05);
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1024px) {
+  .sell-exchange-wrapper {
+    gap: 40px;
+  }
+  
+  .sell-exchange-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .sell-exchange-wrapper {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .sell-exchange-content {
+    align-items: center;
+  }
+  
+  .sell-exchange-content .section-title {
+    text-align: center;
+  }
+  
+  .sell-exchange-content .section-description {
+    text-align: center;
+  }
+  
+  .sell-exchange-buttons {
+    justify-content: center;
+  }
+  
+  .sell-exchange-visual {
+    order: -1;
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sell-exchange-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .sell-exchange-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .sell-exchange-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .stat-item {
+    padding: 12px 8px;
+  }
+  
+  .stat-value {
+    font-size: 1.1rem;
+  }
+  
+  .stat-label {
+    font-size: 0.7rem;
+  }
+  
+  .visual-card {
+    padding: 32px;
+    max-width: 280px;
+  }
+  
+  .visual-icon svg {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .arrow {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .arrow svg {
+    width: 24px;
+    height: 24px;
+  }
+}

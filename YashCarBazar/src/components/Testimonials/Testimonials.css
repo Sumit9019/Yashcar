@@ -1,0 +1,233 @@
+/* ========== Testimonials Section ========== */
+.testimonials {
+  background: var(--primary-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Decoration */
+.testimonials::before {
+  content: '"';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 400px;
+  font-family: Georgia, serif;
+  color: rgba(220, 38, 38, 0.03);
+  pointer-events: none;
+}
+
+/* ========== Carousel ========== */
+.testimonials-carousel {
+  display: none;
+  position: relative;
+  align-items: center;
+  gap: 16px;
+}
+
+.testimonials-container {
+  overflow: hidden;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.testimonials-track {
+  display: flex;
+  transition: transform 0.4s ease-out;
+}
+
+.testimonials-track .testimonial-card {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* Navigation */
+.carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.carousel-nav:hover {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+}
+
+/* ========== Grid View ========== */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ========== Testimonial Card ========== */
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  transition: all var(--transition-normal);
+}
+
+.testimonials-grid .testimonial-card:hover {
+  border-color: var(--accent-red);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Avatar */
+.testimonial-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-gold) 100%);
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+.testimonial-avatar span {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Name */
+.testimonial-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+/* Rating */
+.testimonial-rating {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.star-filled {
+  color: var(--accent-gold);
+}
+
+.star-empty {
+  color: var(--text-muted);
+}
+
+/* Review */
+.testimonial-review {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* ========== Dots ========== */
+.testimonials-dots {
+  display: none;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: var(--border-color);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: 0;
+}
+
+.dot:hover {
+  background: var(--text-muted);
+}
+
+.dot.active {
+  background: var(--accent-red);
+  width: 28px;
+  border-radius: 5px;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1024px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  
+  .testimonial-card {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .testimonials-grid {
+    display: none;
+  }
+  
+  .testimonials-carousel {
+    display: flex;
+  }
+  
+  .testimonials-dots {
+    display: flex;
+  }
+}
+
+@media (max-width: 500px) {
+  .testimonials-container {
+    max-width: 100%;
+  }
+  
+  .carousel-nav {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .carousel-nav svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .testimonial-card {
+    padding: 24px 16px;
+  }
+  
+  .testimonial-avatar {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .testimonial-avatar span {
+    font-size: 1.25rem;
+  }
+  
+  .testimonial-name {
+    font-size: 1rem;
+  }
+  
+  .testimonial-review {
+    font-size: 0.9rem;
+  }
+}

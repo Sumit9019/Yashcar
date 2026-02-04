@@ -1,0 +1,203 @@
+/* ========== How It Works Section ========== */
+.how-it-works {
+  background: var(--secondary-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.how-it-works::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+}
+
+/* ========== Steps Container ========== */
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  position: relative;
+}
+
+/* ========== Step Item ========== */
+.step-item {
+  position: relative;
+}
+
+/* Connector Line */
+.step-connector {
+  display: block;
+  position: absolute;
+  top: 80px;
+  left: calc(50% + 60px);
+  width: calc(100% - 40px);
+  z-index: 1;
+}
+
+.connector-line {
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+  position: relative;
+}
+
+.connector-line::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid var(--accent-gold);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+
+/* ========== Step Card ========== */
+.step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  position: relative;
+  z-index: 2;
+  transition: all var(--transition-normal);
+}
+
+.step-card:hover {
+  border-color: var(--accent-red);
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Step Icon */
+.step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  margin-bottom: 20px;
+  color: var(--accent-red);
+  transition: all var(--transition-normal);
+}
+
+.step-card:hover .step-icon {
+  background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-gold) 100%);
+  border-color: transparent;
+  color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+/* Step Number */
+.step-number {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(220, 38, 38, 0.1);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-red);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Step Title */
+.step-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+/* Step Description */
+.step-description {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1024px) {
+  .step-connector {
+    display: none;
+  }
+  
+  .steps-container {
+    gap: 24px;
+  }
+  
+  .step-card {
+    padding: 32px 20px;
+  }
+  
+  .step-icon {
+    width: 72px;
+    height: 72px;
+  }
+  
+  .step-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .steps-container {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .step-card {
+    position: relative;
+  }
+  
+  /* Vertical connector for mobile */
+  .step-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 24px;
+    background: linear-gradient(180deg, var(--accent-red), var(--accent-gold));
+  }
+}
+
+@media (max-width: 480px) {
+  .step-card {
+    padding: 24px 16px;
+  }
+  
+  .step-icon {
+    width: 64px;
+    height: 64px;
+  }
+  
+  .step-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .step-title {
+    font-size: 1.1rem;
+  }
+  
+  .step-description {
+    font-size: 0.9rem;
+  }
+}
